@@ -8,4 +8,5 @@
 > * rest - REST APIs made easy, productive and maintainable
 > * router-walk - Print to stdout a router's routes
 > * todos-resource - Struct routers/handlers, an example of another code layout style
+>   * PUT/POST/DELETE method 需要大写
 > * versions - Demo of chi/render subpkg
