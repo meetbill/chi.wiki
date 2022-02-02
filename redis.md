@@ -2,6 +2,8 @@
 ```
 https://github.com/go-redis/redis
 ```
+最新版本的 go-redis 库的相关命令都需要传递 context.Context 参数（redis/v8）
+
 > 例子
 ```
 import (
