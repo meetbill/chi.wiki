@@ -15,6 +15,7 @@ Welcome to the chi wiki!
 > export PATH=$PATH:$HOME/sdk/go1.17/bin
 ```
 
+> 项目初始化
 ```
 $ mkdir chi_demo
 $ cd chi_demo/
@@ -22,5 +23,9 @@ $ cd chi_demo/
 $ mkdir -p github.com/meetbill/chi_demo
 $ cd github.com/meetbill/chi_demo
 $ go mod init  github.com/meetbill/chi_demo
+```
 
+> Redis
+```
+https://github.com/go-redis/redis
 ```
