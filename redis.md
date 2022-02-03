@@ -44,3 +44,8 @@ func ExampleClient() {
     // key2 does not exist
 }
 ```
+
+> 提示
+```
+go-redis 包自带了连接池，会自动维护 redis 连接，因此创建一次 client 即可，不要查询一次 redis 就关闭 client。
+```
