@@ -32,9 +32,9 @@ os 包提供了不依赖平台的操作系统函数接口，设计像 Unix 风�
 7) sync
 ```
 sync 包实现多线程中锁机制以及其他同步互斥机制。
-
-> * [sync.WaitGroup 详解](https://segmentfault.com/a/1190000037780837) 
 ```
+> * [sync.WaitGroup 详解](https://segmentfault.com/a/1190000037780837) 
+
 8) flag
 ```
 flag 包提供命令行参数的规则定义和传入参数解析的功能。绝大部分的命令行程序都需要用到这个包。
