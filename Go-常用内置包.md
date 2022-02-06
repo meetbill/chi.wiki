@@ -36,6 +36,14 @@ sync 包实现多线程中锁机制以及其他同步互斥机制。
 8) flag
 ```
 flag 包提供命令行参数的规则定义和传入参数解析的功能。绝大部分的命令行程序都需要用到这个包。
+
+方法一：
+通过 flag.Xxx() 方法返回一个相应的指针，举几个栗子：
+
+wordPtr := flag.String("word", "foo", "a string")
+numbPtr := flag.Int("numb", 42, "an int")
+boolPtr := flag.Bool("fork", false, "a bool")
+使用形式为 flag.Type(name, defValue, usage)
 ```
 9) encoding/json
 ```
