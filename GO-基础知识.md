@@ -60,3 +60,8 @@ func main() {
 	fmt.Println(e.name) // 输出：小明
 }
 ```
+# 3 Channel 
+```
+ch <- v    // 发送值v到Channel ch中
+v := <-ch  // 从Channel ch中接收数据，并将数据赋值给v
+```
