@@ -14,7 +14,7 @@
     * [4.1 Python](#41-python)
     * [4.2 Golang](#42-golang)
 * [5 标准数据类型](#5-标准数据类型)
-    * [5.1 Python 的标准数据类型有：](#51-python-的标准数据类型有)
+    * [5.1 Python](#51-python)
     * [5.2 Golang](#52-golang)
 * [6 数据类型转换](#6-数据类型转换)
     * [6.1 Python](#61-python)
@@ -43,6 +43,9 @@
 * [14 多线程](#14-多线程)
     * [14.1 Python](#141-python)
     * [14.2 Golang](#142-golang)
+* [15 多行文本](#15-多行文本)
+    * [15.1 Python](#151-python)
+    * [15.2 Golang](#152-golang)
 
 <!-- vim-markdown-toc -->
 
@@ -148,7 +151,7 @@ a := 1
 a := new(int) //这时候a是一个*int指针变量
 ```
 # 5 标准数据类型
-## 5.1 Python 的标准数据类型有：
+## 5.1 Python
 ```
 Boolean（布尔值）
 Number（数字）
