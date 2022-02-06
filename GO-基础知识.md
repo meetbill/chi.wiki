@@ -36,22 +36,27 @@ import "fmt"
 
 // 结构体
 type dog struct {
-    
 	name string
 }
 
-// NewDog 构造函数
+// NewDog 构造函数(地址传递)
 func NewDog(name string) *dog {
-    
 	return &dog{
-    
 		name: name,
 	}
 }
 
+// NewDog 构造函数(值传递，会多使用内存)
+func NewDog2(name string) dog {
+	return dog{
+		name: name,
+	}
+}
 func main() {
-    
 	d := NewDog("小明")
 	fmt.Println(d) // 输出：&{小明}
+	e := NewDog("小明2")
+	fmt.Println(e) // 输出：&{小明2}
+	fmt.Println(e.name) // 输出：小明
 }
 ```
