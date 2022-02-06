@@ -588,23 +588,29 @@ panic: panic说明: j为0
 
 # 13 面向对象
 ## 13.1 Python
-Python完全支持面向对象的。
-Golang
+Python 完全支持面向对象的。
+## 13.2 Golang
+
 尽管Go语言允许面向对象的风格编程，但是本身并不是面向对象的
+
 官方FAQ原文
+```
 Is Go an object-oriented language?
 
 Yes and no. Although Go has types and methods and allows an object-oriented style of programming, there is no type hierarchy. The concept of “interface” in Go provides a different approach that we believe is easy to use and in some ways more general. There are also ways to embed types in other types to provide something analogous—but not identical—to subclassing. Moreover, methods in Go are more general than in C++ or Java: they can be defined for any sort of data, even built-in types such as plain, “unboxed” integers. They are not restricted to structs (classes).
+```
+# 14 多线程
+## 14.1 Python
 
-多线程
-Python
+> * 使用thread模块中的start_new_thread()函数
+> * 使用threading模块创建线程
 
-使用thread模块中的start_new_thread()函数
-使用threading模块创建线程
+## 14.2 Golang
 
-Golang
 用关键 go创建协程goroutine
+
 在go关键字后指定函数，将会开启一个协程运行该函数。
+```
 package main
 
 import (
@@ -628,7 +634,9 @@ func main() {
     }
     time.Sleep(6 * time.Second)
 }
-复制代码Go语言中，协程之间的通信是通过channel实现的：
+```
+Go语言中，协程之间的通信是通过channel实现的：
+```
 package main
 
 import (
@@ -648,8 +656,4 @@ func main() {
     fmt.Println("wait chan 'c' for 1 second")
     fmt.Println(<-c) //取出chan 'c'的值（取值时，如果c中无值，主县城会阻塞等待）
 }
-复制代码总结
-Python和Go分别在动态语言和静态语言中都是最易学易用的编程语言之一。
-它们并不存在取代关系，而是各自在其领域发挥自己的作用。
-Python的语法简单直观，除了程序员爱不释手外也非常适合于其他领域从业者使用。
-Go兼具语法简单和运行高效的有点，在多线程处理方面很优秀，非常适合已经掌握一定编程基础和一门主流语言的同学学习，不过，Go是不支持面向对象的，对于大多数支持面向对象语言的使用者在学习Go语言的时候，需要谨记并且转换编程思路。
+```
