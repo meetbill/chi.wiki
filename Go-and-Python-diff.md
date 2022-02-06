@@ -1,9 +1,62 @@
+
+<!-- vim-markdown-toc GFM -->
+
+* [1 字符编码](#1-字符编码)
+    * [1.1 Python](#11-python)
+    * [1.2 Golang](#12-golang)
+* [2 保留字（关键字）](#2-保留字关键字)
+    * [2.1 Python](#21-python)
+    * [2.2 Golang](#22-golang)
+* [3 注释](#3-注释)
+    * [3.1 Python](#31-python)
+    * [3.2 Golang](#32-golang)
+* [4 变量赋值](#4-变量赋值)
+    * [4.1 Python](#41-python)
+    * [4.2 Golang](#42-golang)
+* [5 标准数据类型](#5-标准数据类型)
+    * [5.1 Python 的标准数据类型有：](#51-python-的标准数据类型有)
+    * [5.2 Golang](#52-golang)
+* [6 数据类型转换](#6-数据类型转换)
+    * [6.1 Python](#61-python)
+    * [6.2 Golang](#62-golang)
+* [7 条件语句](#7-条件语句)
+    * [7.1 Python](#71-python)
+    * [7.2 Golang](#72-golang)
+* [8 循环语句](#8-循环语句)
+    * [8.1 Python](#81-python)
+    * [8.2 Golang](#82-golang)
+* [9 函数](#9-函数)
+    * [9.1 Python](#91-python)
+    * [9.2 Golang](#92-golang)
+* [10 模块](#10-模块)
+    * [10.1 Python](#101-python)
+    * [10.2 Golang](#102-golang)
+* [11 导入包](#11-导入包)
+    * [11.1 Python](#111-python)
+    * [11.2 Golang](#112-golang)
+* [12 错误和异常](#12-错误和异常)
+    * [12.1 Python](#121-python)
+    * [12.2 Golang](#122-golang)
+* [13 面向对象](#13-面向对象)
+    * [13.1 Python](#131-python)
+    * [13.2 Golang](#132-golang)
+* [14 多线程](#14-多线程)
+    * [14.1 Python](#141-python)
+    * [14.2 Golang](#142-golang)
+
+<!-- vim-markdown-toc -->
+
 Golang和Python都是目前在各自领域最流行的开发语言之一。
-Golang其高效而又友好的语法，赢得了很多后端开发人员的青睐，最适用于高并发网络编程的语言之一。
-Python不用说，TIOBE排行榜的前十常驻居民，现在已经稳定在前五了。在机器学习、AI、数据分析领域成为必学语言。
+
+> * Golang其高效而又友好的语法，赢得了很多后端开发人员的青睐，最适用于高并发网络编程的语言之一。
+> * Python不用说，TIOBE排行榜的前十常驻居民，现在已经稳定在前五了。在机器学习、AI、数据分析领域成为必学语言。
+
 两门编程语言在语法上都有各自的特点，而且都易学易用。
+
 本文对比这两门语言目的不是争谁优谁略，只是为了对比学习，适合掌握Python想学Go或者掌握Go想学Python的同学们参考。
+
 Go和Python，一个是静态语言一个是动态语言，从各个方面来看，都有根本性的差异，所以，文中很多内容不进行深入的比较了，我们只从程序员最直观的语法面做对比。
+
 为了便于阅读，文中涉及代码都采用尽量简单的语句呈现
 
 # 1 字符编码
@@ -91,7 +144,7 @@ var a = 1
 
 // 4. 不用 var 关键字申明变量并赋值后确定类型
 a := 1
-复制代码注意，Go中的new关键字并不是声明变量，而是返回该类型的指针
+注意，Go中的new关键字并不是声明变量，而是返回该类型的指针
 a := new(int) //这时候a是一个*int指针变量
 ```
 # 5 标准数据类型
@@ -189,7 +242,7 @@ println("值:", i, "; 断言结果", ok)
 j, ok := itf.(int)
 println("值:", j, "; 断言结果", ok)
 }
-复制代码输出为:
+输出为:
 值:  ; 断言结果 false
 值: 1 ; 断言结果 true
 ```
@@ -197,10 +250,10 @@ println("值:", j, "; 断言结果", ok)
 ## 7.1 Python
 Python传统的判断语句如下
 ```
-if name == 'zeta':          # 判断变量是否为 zeta 
+if name == 'zeta':          # 判断变量是否为 zeta
     print('Welcome boss')   # 并输出欢迎信息
 else:
-    print('Hi, ' + name)  
+    print('Hi, ' + name)
 ```
 Python不支持三元表达式，但是可以用一种类似的替代办法
 ```
@@ -224,7 +277,7 @@ Go同样没有三元表达式，并且也没有什么替代方法。
 ```
 if err := foo(); err != nil {
     println("发生一些错误")
-} 
+}
 ```
 与Python不同，逻辑与用 &&， 逻辑或用||
 
@@ -340,7 +393,7 @@ func main() {
 
 func foo(age int, name string) (r string) {
     r = fmt.Sprintf("myname is %s , age %d", name, age)
-    return 
+    return
 }
 ```
 函数的定义和调用没有顺序的限制。
@@ -455,10 +508,10 @@ func main() {
 ```
 #!/usr/bin/python
 # -*- coding: UTF-8 -*-
- 
+
 # 导入模块
 import support
- 
+
 support.print_func(“Runoob”)
 ```
 还可以使用from import导入模块指定部分
@@ -645,7 +698,7 @@ import (
 )
 
 //接受一个chan类型的参数c
-func foo(c chan int) { 
+func foo(c chan int) {
     time.Sleep(1 * time.Second) //等待1秒
     c <- 1024                   //向c中写入数字
 }
