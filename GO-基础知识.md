@@ -65,3 +65,6 @@ func main() {
 ch <- v    // 发送值v到Channel ch中
 v := <-ch  // 从Channel ch中接收数据，并将数据赋值给v
 ```
+# 4 GOPATH 和 GOROOT
+> * $GOPATH 是 go 的工程目录
+> * $GOROOT 是 go 的安装目录
