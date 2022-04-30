@@ -68,3 +68,19 @@ v := <-ch  // 从Channel ch中接收数据，并将数据赋值给v
 # 4 GOPATH 和 GOROOT
 > * $GOPATH 是 go 的工程目录
 > * $GOROOT 是 go 的安装目录
+
+# 5 Go Protobuf 序列化
+protobuf 即 Protocol Buffers，是一种轻便高效的结构化数据存储格式
+## 定义消息类型
+接下来，我们创建一个非常简单的示例，student.proto
+```
+syntax = "proto3";
+package main;
+
+// this is a comment
+message Student {
+  string name = 1;
+  bool male = 2;
+  repeated int32 scores = 3;
+}
+```
