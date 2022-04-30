@@ -84,3 +84,8 @@ message Student {
   repeated int32 scores = 3;
 }
 ```
+# 6 context
+```
+context.Background()
+context.Background() 返回一个空的Context
+```
