@@ -544,6 +544,16 @@ import (
   u "net/url"
 )
 ```
+
+go.mod 文件只会出现在 module 的根目录。子目录中包的包路径具有由 module 路径和子目录路径组成。比如现在创建了一个子目录 world，不需要在目录中再次运行 go mod init。这个包会被自动设别为 example.com/hello module 的一部分，包路径是 example.com/hello/world
+
+```
+Python 是定义 package 名字，这个名字一般就是个字符串
+GO 是定义的如，项目 package 的 go.mod 中定义的 module 是 github.com/ksarch-saas/cc,则 子目录 controller 下的模块的 package 定义的 controller
+则使用此 package 的时候，则 import 如下信息
+github.com/ksarch-saas/cc/controller
+```
+
 # 12 错误和异常
 ## 12.1 Python
 Python中用经典的 try/except 捕获异常
