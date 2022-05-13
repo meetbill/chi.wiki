@@ -44,7 +44,7 @@ type dog struct {
 	name string
 }
 
-// NewDog 构造函数(地址传递)
+// NewDog 构造函数(值传递，不过传的值是个地址)
 func NewDog(name string) *dog {
 	return &dog{
 		name: name,
