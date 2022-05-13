@@ -16,6 +16,11 @@ func main() {
 	fmt.Println(b) // b:5，改变后 b 同样受到改变，因为 a 的地址是指向 b 的
 }
 ```
+Go 语言只有值传递
+## 1.1 传送门
+> * [Go 是传值还是传引用？](https://developer.51cto.com/article/664004.html)
+> * [golang中context传值为什么不是传指针呢？](https://www.zhihu.com/question/392164442)
+
 # 2 Golang 构造函数
 ```
 每个结构都值得拥有它的构造函数！你未来的自己会在下一次重构会议上感谢你 :blush:
