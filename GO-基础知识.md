@@ -94,3 +94,7 @@ message Student {
 context.Background()
 context.Background() 返回一个空的Context
 ```
+# 7 格式化代码
+```
+gofmt -l -w  xxx.go
+```
