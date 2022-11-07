@@ -1,4 +1,3 @@
-
 <!-- vim-markdown-toc GFM -->
 
 * [1 字符编码](#1-字符编码)
@@ -20,6 +19,7 @@
     * [6.1 Python](#61-python)
     * [6.2 Golang](#62-golang)
         * [6.2.1 切片转为字符串，字符串转切片](#621-切片转为字符串字符串转切片)
+        * [6.2.2 json](#622-json)
 * [7 条件语句](#7-条件语句)
     * [7.1 Python](#71-python)
     * [7.2 Golang](#72-golang)
@@ -261,6 +261,74 @@ fmt.Println(ss)
 slice := strings.Split(ss, ",")
 fmt.Println(slice)
 ```
+### 6.2.2 json
+```
+import "encoding/json"
+
+// struct --> json
+func Marshal(v interface{}) ([]byte, error)
+
+// json --> struct
+func Unmarshal(data []byte, v interface{}) error
+```
+> Marshal
+```
+# src/note/json/basic.go
+package main
+
+import (
+	"encoding/json"
+	"fmt"
+)
+
+type User struct {
+	Name string
+	Website string
+	Age  uint
+	Male bool
+	Skills []string
+}
+
+func main()  {
+	user := User{
+		"meetbill",
+		"https://github.com/meetbill",
+		18,
+		true,
+		[]string{"Golang", "PHP", "C", "Java", "Python"},
+	}
+
+	u, err := json.Marshal(user)
+	if err != nil {
+		fmt.Printf("JSON 编码失败：%v\n", err)
+		return
+	}
+
+	fmt.Printf("JSON 格式数据：%s\n", u)
+    // JSON 格式数据：{"Name":"meetbill","Website":"https://github.com/meetbill","Age":18,"Male":true,"Skills":["Golang","PHP","C","Java","Python"]}
+}
+```
+> Unmarshal
+```
+u2 := []byte(`{"name": "meetbill", "website": "https://github.com/meetbill", "alias": "遇见王斌"}`)
+var user3 User
+err = json.Unmarshal(u2, &user2)
+if err != nil {
+fmt.Printf("JSON 解码失败：%v\n", err)
+	return
+}
+fmt.Printf("JSON 解码结果：%#v\n", user2)
+// JSON 解码结果：main.User{Name:"meetbill", Website:"https://github.com/meetbill", Age:0x0, Male:false, Skills:[]string(nil)}
+```
+如果 JSON 中的字段在 Go 语言对应目标类型中不存在，json.Unmarshal() 函数在解码过程中会丢弃该字段，在上面这段示例代码中，由于 Alias 字段并没有在 User 类型中定义，所以会被忽略
+
+对于 JSON 中没有而 User 中定义的字段，会以对应数据类型的默认值填充，比如上述 Age、Male、Skills 字段均是如此。
+
+json.Unmarshal() 函数会根据一个约定的顺序查找目标结构中的字段，如果找到一个即发生匹配。假设某个 JSON 对象有一个名为 Foo 的索引（不区分大小写），要将 Foo 所对应的值填充到目标结构体的目标字段上，json.Unmarshal() 将会遵循如下顺序进行查找匹配：
+
+> * 一个包含 Foo 标签的字段（不区分大小写）；
+> * 一个名为 Foo 或者除了首字母其他字母不区分大小写的名为 Foo 的字段（这些字段在类型声明中必须都是以大写字母开头、可被外部访问的公开字段）。
+
 # 7 条件语句
 ## 7.1 Python
 Python 传统的判断语句如下
