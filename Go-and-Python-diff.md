@@ -19,6 +19,7 @@
 * [6 数据类型转换](#6-数据类型转换)
     * [6.1 Python](#61-python)
     * [6.2 Golang](#62-golang)
+        * [6.2.1 切片转为字符串，字符串转切片](#621-切片转为字符串字符串转切片)
 * [7 条件语句](#7-条件语句)
     * [7.1 Python](#71-python)
     * [7.2 Golang](#72-golang)
@@ -46,6 +47,7 @@
 * [15 多行文本](#15-多行文本)
     * [15.1 Python](#151-python)
     * [15.2 Golang](#152-golang)
+* [16 interface](#16-interface)
 
 <!-- vim-markdown-toc -->
 
