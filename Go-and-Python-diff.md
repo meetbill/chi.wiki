@@ -49,30 +49,30 @@
 
 <!-- vim-markdown-toc -->
 
-Golang和Python都是目前在各自领域最流行的开发语言之一。
+Golang 和 Python 都是目前在各自领域最流行的开发语言之一。
 
-> * Golang其高效而又友好的语法，赢得了很多后端开发人员的青睐，最适用于高并发网络编程的语言之一。
-> * Python不用说，TIOBE排行榜的前十常驻居民，现在已经稳定在前五了。在机器学习、AI、数据分析领域成为必学语言。
+> * Golang 其高效而又友好的语法，赢得了很多后端开发人员的青睐，最适用于高并发网络编程的语言之一。
+> * Python 不用说，TIOBE 排行榜的前十常驻居民，现在已经稳定在前五了。在机器学习、AI、数据分析领域成为必学语言。
 
 两门编程语言在语法上都有各自的特点，而且都易学易用。
 
-本文对比这两门语言目的不是争谁优谁略，只是为了对比学习，适合掌握Python想学Go或者掌握Go想学Python的同学们参考。
+本文对比这两门语言目的不是争谁优谁略，只是为了对比学习，适合掌握 Python 想学 Go 或者掌握 Go 想学 Python 的同学们参考。
 
-Go和Python，一个是静态语言一个是动态语言，从各个方面来看，都有根本性的差异，所以，文中很多内容不进行深入的比较了，我们只从程序员最直观的语法面做对比。
+Go 和 Python，一个是静态语言一个是动态语言，从各个方面来看，都有根本性的差异，所以，文中很多内容不进行深入的比较了，我们只从程序员最直观的语法面做对比。
 
 为了便于阅读，文中涉及代码都采用尽量简单的语句呈现
 
 # 1 字符编码
 ## 1.1 Python
-> * Python2中默认的编码格式是 ASCII 格式，程序文件中如果包含中文字符（包括注释部分）需要在文件开头加上 # -*- coding: UTF-8 -*- 或者 #coding=utf-8 就行了
-> * Python3默认支持Unicode
+> * Python2 中默认的编码格式是 ASCII 格式，程序文件中如果包含中文字符（包括注释部分）需要在文件开头加上 # -*- coding: UTF-8 -*- 或者 #coding=utf-8 就行了
+> * Python3 默认支持 Unicode
 ## 1.2 Golang
-原生支持Unicode
+原生支持 Unicode
 
 # 2 保留字（关键字）
 ## 2.1 Python
 ```
-30个关键字
+30 个关键字
 and	exec	not
 assert	finally	or
 break	for	pass
@@ -86,7 +86,7 @@ except	lambda	yield
 ```
 ## 2.2 Golang
 ```
-25个关键字
+25 个关键字
 break	default	func	interface	select
 case	defer	go	map	struct
 chan	else	goto	package	switch
@@ -119,8 +119,8 @@ continue	for	import	return	var
 ```
 # 4 变量赋值
 ## 4.1 Python
-Python是动态语言，所以在定义变量的时候不需要申明类型，直接使用即可。
-Python会根据值判断类型。
+Python 是动态语言，所以在定义变量的时候不需要申明类型，直接使用即可。
+Python 会根据值判断类型。
 ```
 name = "Zeta" # 字符串变量
 age = 38 # 整数
@@ -132,8 +132,8 @@ a,b = 1,2 # a=1; b=2
 c = d = 3 # c=3; d=3
 ```
 ## 4.2 Golang
-Go是静态语言，是强类型的，但是Go语言也允许在赋值变量时确定类型。
-因此Go有多种申明变量的方式
+Go 是静态语言，是强类型的，但是 Go 语言也允许在赋值变量时确定类型。
+因此 Go 有多种申明变量的方式
 ```
 // 1. 完整的申明并赋值
 var a int
@@ -147,8 +147,8 @@ var a = 1
 
 // 4. 不用 var 关键字申明变量并赋值后确定类型
 a := 1
-注意，Go中的new关键字并不是声明变量，而是返回该类型的指针
-a := new(int) //这时候a是一个*int指针变量
+注意，Go 中的 new 关键字并不是声明变量，而是返回该类型的指针
+a := new(int) //这时候 a 是一个*int 指针变量
 ```
 # 5 标准数据类型
 ## 5.1 Python
@@ -177,45 +177,45 @@ channel（通道）
 ```
 总结
 
-> * Python中的List列表对应Go语言中的Slice切片
-> * Python中的Dictionary字典对应Go语言中的map
+> * Python 中的 List 列表对应 Go 语言中的 Slice 切片
+> * Python 中的 Dictionary 字典对应 Go 语言中的 map
 有一些值得注意的地方：
 
-Go是支持函数编程的语言，所以在Go语言中函数是一个类型
+Go 是支持函数编程的语言，所以在 Go 语言中函数是一个类型
 
-Go语言不是面向对象的语言，没有定义类的关键字Class，要实现OOP风格编程，是通过struct、interface类型实现的
+Go 语言不是面向对象的语言，没有定义类的关键字 Class，要实现 OOP 风格编程，是通过 struct、interface 类型实现的
 
-Python中的元组和集合在Go中都没有
+Python 中的元组和集合在 Go 中都没有
 
-channel是Go里独有的类型，多线程之间的通信就靠它
+channel 是 Go 里独有的类型，多线程之间的通信就靠它
 
 # 6 数据类型转换
 ## 6.1 Python
-Python类型转换非常简单，用类型名作为函数名即可。
+Python 类型转换非常简单，用类型名作为函数名即可。
 ```
-int(n)            # 将数字n转换为一个整数
-float(n)          # 将数字n转换到一个浮点数
+int(n)            # 将数字 n 转换为一个整数
+float(n)          # 将数字 n 转换到一个浮点数
 str(o)            # 将对象 obj 转换为字符串
 tuple(s)          # 将序列 s 转换为一个元组
 list(s)           # 将序列 s 转换为一个列表
 set(s)            # 将序列 s 转换为一个集合
 ```
 ## 6.2 Golang
-Go语言的基础类型转换和Python差不多，也是用类型名作为函数名
+Go 语言的基础类型转换和 Python 差不多，也是用类型名作为函数名
 ```
 i := 1024
 f := float32(i)
 i = float32(f)
 ```
-另外，Python中可以直接转换数字字符串和数字：
+另外，Python 中可以直接转换数字字符串和数字：
 ```
 s = "123"
 i = 456
 print(int(s), str(i))
 ```
-但是Go是不可以的。
+但是 Go 是不可以的。
 
-Go语言的字符串处理很不同，string()只能用于[]byte类型转换成字符串，其他基础类型的转换需要用strconv包，另外，其他类型转换成为string类型除了用strconv包，还可以用fmt.Sprintf函数：
+Go 语言的字符串处理很不同，string()只能用于[]byte 类型转换成字符串，其他基础类型的转换需要用 strconv 包，另外，其他类型转换成为 string 类型除了用 strconv 包，还可以用 fmt.Sprintf 函数：
 ```
 package main
 
@@ -233,32 +233,42 @@ func main() {
     println(s2)
 }
 ```
-Go中的interface类型是不能直接转换成其他类型的，需要使用到断言
+Go 中的 interface 类型是不能直接转换成其他类型的，需要使用到断言
 ```
 package main
 
 func main() {
 var itf interface{} = 1
 i, ok := itf.(string)
-println("值:", i, "; 断言结果", ok)
+println("值：", i, "; 断言结果", ok)
 
 j, ok := itf.(int)
-println("值:", j, "; 断言结果", ok)
+println("值：", j, "; 断言结果", ok)
 }
-输出为:
-值:  ; 断言结果 false
-值: 1 ; 断言结果 true
+输出为：
+值：; 断言结果 false
+值：1 ; 断言结果 true
+```
+
+### 6.2.1 切片转为字符串，字符串转切片
+
+```
+s := []string{"1", "2", "3"}
+ss := fmt.Sprintf(strings.Join(s, ","))
+fmt.Println(ss)
+slice := strings.Split(ss, ",")
+fmt.Println(slice)
 ```
 # 7 条件语句
 ## 7.1 Python
-Python传统的判断语句如下
+Python 传统的判断语句如下
 ```
 if name == 'zeta':          # 判断变量是否为 zeta
     print('Welcome boss')   # 并输出欢迎信息
 else:
     print('Hi, ' + name)
 ```
-Python不支持三元表达式，但是可以用一种类似的替代办法
+Python 不支持三元表达式，但是可以用一种类似的替代办法
 ```
 title = "boss"
 name = "zeta" if title == "boss" else "chow"
@@ -266,7 +276,7 @@ print(name)
 ```
 逻辑与用 and ，逻辑或用 or
 ## 7.2 Golang
-Go的if的语法类似Java，但是表达式不需要使用()
+Go 的 if 的语法类似 Java，但是表达式不需要使用()
 ```
 if a > b{
     println("a > b")
@@ -274,19 +284,19 @@ if a > b{
     println("a <= b")
 }
 ```
-Go同样没有三元表达式，并且也没有什么替代方法。
+Go 同样没有三元表达式，并且也没有什么替代方法。
 
-另外，Go允许在if的表达式里定义变量，定义并赋值的表达式与判断的表达式用;隔开，常见的情况是获取函数返回error，然后判断error是否为空：
+另外，Go 允许在 if 的表达式里定义变量，定义并赋值的表达式与判断的表达式用；隔开，常见的情况是获取函数返回 error，然后判断 error 是否为空：
 ```
 if err := foo(); err != nil {
     println("发生一些错误")
 }
 ```
-与Python不同，逻辑与用 &&， 逻辑或用||
+与 Python 不同，逻辑与用 &&， 逻辑或用||
 
 # 8 循环语句
 ## 8.1 Python
-Python中有while和for两种循环，都可以使用break跳出循环和continue立即进入下一轮循环，另外，Python的循环语句还可以用else执行循环全部完毕后的代码，break跳出后不会执行else的代码
+Python 中有 while 和 for 两种循环，都可以使用 break 跳出循环和 continue 立即进入下一轮循环，另外，Python 的循环语句还可以用 else 执行循环全部完毕后的代码，break 跳出后不会执行 else 的代码
 
 while 条件循环，
 ```
@@ -295,7 +305,7 @@ while (count < 9):
     print('The count is:', count)
     count = count + 1
     if count == 5:
-        break   # 可以比较以下break和不break的区别
+        break   # 可以比较以下 break 和不 break 的区别
         pass
 else:
     print('loop over')
@@ -311,16 +321,16 @@ for n in names:
 else:
     print('Good night!')
 ```
-for循环中也可以用else，（注释掉代码中的break试试看。)
+for 循环中也可以用 else，（注释掉代码中的 break 试试看。)
 ## 8.2 Golang
-Go语言只有一个循环语句for，但是根据不同的表达式，for有不同的表现
+Go 语言只有一个循环语句 for，但是根据不同的表达式，for 有不同的表现
 ```
-for 前置表达式; 条件表达式; 后置表达式 {
+for 前置表达式；条件表达式；后置表达式 {
 	//...
 }
 ```
 > * 前置表达式 在每轮循环前运行，可以用于声明变量或调用函数返回；
-> * 条件表达式 满足该表达式则执行下一轮循环，否则退出循环;
+> * 条件表达式 满足该表达式则执行下一轮循环，否则退出循环；
 > * 后置表达式 在循环完成后执行
 
 经典的用法：
@@ -342,9 +352,9 @@ for {
     print(".")
 }
 ```
-Go的for循环同样可以使用 break退出循环和continue立即进行下一轮循环。
+Go 的 for 循环同样可以使用 break 退出循环和 continue 立即进行下一轮循环。
 
-for除了配合表达式循环，同样也可以用于遍历循环，需要用到range关键字
+for 除了配合表达式循环，同样也可以用于遍历循环，需要用到 range 关键字
 ```
 names := []string{"zeta", "chow", "world"}
 for i, n := range names {
@@ -353,7 +363,7 @@ for i, n := range names {
 ```
 # 9 函数
 ## 9.1 Python
-用def关键字定义函数，并且在Python中，作为脚本语言，调用函数必须在定义函数之后。
+用 def 关键字定义函数，并且在 Python 中，作为脚本语言，调用函数必须在定义函数之后。
 ```
 def foo(name):
     print("hello, "+name)
@@ -361,7 +371,7 @@ def foo(name):
 
 foo("zeta")
 ```
-默认参数 Python定义函数参数时，可以设置默认值，调用时如果没有传递该参数，函数内将使用默认值，默认值参数必须放在无默认值参数后面。
+默认参数 Python 定义函数参数时，可以设置默认值，调用时如果没有传递该参数，函数内将使用默认值，默认值参数必须放在无默认值参数后面。
 ```
 def foo(name="zeta"):
     print("hello, "+name)
@@ -369,7 +379,7 @@ def foo(name="zeta"):
 
 foo()
 ```
-关键字参数 一般函数传递参数时，必须按照参数定于的顺序传递，但是Python中，允许使用关键字参数，这样通过指定参数明，可以不按照函数定义参数的顺序传递参数。
+关键字参数 一般函数传递参数时，必须按照参数定于的顺序传递，但是 Python 中，允许使用关键字参数，这样通过指定参数明，可以不按照函数定义参数的顺序传递参数。
 ```
 def foo(age, name="zeta"):
     print("hello, "+name+"; age="+str(age))
@@ -377,7 +387,7 @@ def foo(age, name="zeta"):
 
 foo(name="chow", age=18)
 ```
-不定长参数，Python支持不定长参数，用*定义参数名，调用时多个参数将作为一个元祖传递到函数内
+不定长参数，Python 支持不定长参数，用*定义参数名，调用时多个参数将作为一个元祖传递到函数内
 ```
 def foo(*names):
     for n in names:
@@ -388,7 +398,7 @@ foo("zeta", "chow", "world")
 ```
 return 返回函数结果。
 ## 9.2 Golang
-Go用func定义函数，没有默认值参数、没有关键字参数，但是有很多其他特征。
+Go 用 func 定义函数，没有默认值参数、没有关键字参数，但是有很多其他特征。
 ```
 func main() {
     println(foo(18, "zeta"))
@@ -401,10 +411,10 @@ func foo(age int, name string) (r string) {
 ```
 函数的定义和调用没有顺序的限制。
 
-Go的函数不仅可以定义函数返回值类型，还可以申明返回值变量，当定义了返回值变量时，函数内的return语句可以不需要带返回值，函数会默认使用返回值变量返回。
+Go 的函数不仅可以定义函数返回值类型，还可以申明返回值变量，当定义了返回值变量时，函数内的 return 语句可以不需要带返回值，函数会默认使用返回值变量返回。
 可变参数
 
-使用…类型定义可变参数，函数内获得的参数实际是该类型的slice对象
+使用…类型定义可变参数，函数内获得的参数实际是该类型的 slice 对象
 ```
 func main() {
 	println(foo(18, “zeta”, “chow”, “world”))
@@ -418,11 +428,11 @@ func foo(age int, names …string) (r string) {
 	return
 }
 ```
-defer句
+defer 句
 
-defer语句后面指定一个函数，该函数会延迟到本函数return后再执行。
+defer 语句后面指定一个函数，该函数会延迟到本函数 return 后再执行。
 
-defer语句在Go语言中非常有用，详细可以查阅本专栏的另一篇文章《Golang研学：如何掌握并用好defer（延迟执行）》
+defer 语句在 Go 语言中非常有用，详细可以查阅本专栏的另一篇文章《Golang 研学：如何掌握并用好 defer（延迟执行）》
 ```
 func foo() {
 	defer fmt.Println("defer run")
@@ -435,7 +445,7 @@ func foo() {
 Hello world
 defer run
 ```
-另外，在Go语言中函数也是类型，可以作为参数传递给别的函数
+另外，在 Go 语言中函数也是类型，可以作为参数传递给别的函数
 ```
 func main() {
 	n := foo(func(i int, j int) int {
@@ -454,30 +464,30 @@ func foo(af func(int, int) int) int {
 ```
 package main
 
-type math func(int, int) int //定义一个函数类型，两个int参数，一个int返回值
+type math func(int, int) int //定义一个函数类型，两个 int 参数，一个 int 返回值
 
-//定义一个函数add，这个函数两个int参数一个int返回值，与math类型相符
+//定义一个函数 add，这个函数两个 int 参数一个 int 返回值，与 math 类型相符
 func add(i int, j int) int {
 	return i + j
 }
 
-//再定义一个multiply，这个函数同样符合math类型
+//再定义一个 multiply，这个函数同样符合 math 类型
 func multiply(i, j int) int {
 	return i * j
 }
 
-//foo函数，需要一个math类型的参数，用math类型的函数计算第2和第3个参数数字，并返回计算结果
-//稍后在main中我们将add函数和multiply分别作为参数传递给它
+//foo 函数，需要一个 math 类型的参数，用 math 类型的函数计算第 2 和第 3 个参数数字，并返回计算结果
+//稍后在 main 中我们将 add 函数和 multiply 分别作为参数传递给它
 func foo(m math, n1, n2 int) int {
 	return m(n1, n2)
 }
 
 func main() {
-	//传递add函数和两个数字，计算相加结果
+	//传递 add 函数和两个数字，计算相加结果
 	n := foo(add, 1, 2)
 	println(n)
 
-	//传递multply和两个数字，计算相乘结果
+	//传递 multply 和两个数字，计算相乘结果
 	n = foo(multiply, 1, 2)
 	println(n)
 }
@@ -491,7 +501,7 @@ func main() {
 ## 10.1 Python
 
 ```
-模块是一个.py文件
+模块是一个.py 文件
 模块在第一次被导入时执行
 一个下划线定义保护级变量和函数，两个下划线定义私有变量和函数
 导入模块习惯性在脚本顶部，但是不强制
@@ -500,14 +510,14 @@ func main() {
 ## 10.2 Golang
 
 ```
-与文件和文件名无关，每一个文件第一行用package定义包名，相同包名为一个包
-包中的变量第一次引用时初始化，如果包中包含init函数，也会在第一次引用时执行（变量初始化后）
-保重首写字母大写的函数和变量为共有，小写字母为私有，Golang不是面向对象的，所以不存在保护级。
-导入模块必须写在package之后，其他代码之前。
+与文件和文件名无关，每一个文件第一行用 package 定义包名，相同包名为一个包
+包中的变量第一次引用时初始化，如果包中包含 init 函数，也会在第一次引用时执行（变量初始化后）
+保重首写字母大写的函数和变量为共有，小写字母为私有，Golang 不是面向对象的，所以不存在保护级。
+导入模块必须写在 package 之后，其他代码之前。
 ```
 # 11 导入包
 ## 11.1 Python
-在Python中，使用import导入模块。
+在 Python 中，使用 import 导入模块。
 ```
 #!/usr/bin/python
 # -*- coding: UTF-8 -*-
@@ -517,18 +527,18 @@ import support
 
 support.print_func(“Runoob”)
 ```
-还可以使用from import导入模块指定部分
+还可以使用 from import 导入模块指定部分
 ```
 from modname import name1[, name2[, ... nameN]]
 ```
-为导入的包设置别名用 as关键字
+为导入的包设置别名用 as 关键字
 ```
 import datetime as dt
 ```
 ## 11.2 Golang
-也是使用import导入包，导入包指定的是包的路径，包名默认为路径中的最后部分
+也是使用 import 导入包，导入包指定的是包的路径，包名默认为路径中的最后部分
 ```
-import "net/url" //导入url包
+import "net/url" //导入 url 包
 ```
 多个包可以用()组合导入
 ```
@@ -537,7 +547,7 @@ import (
 	"net/url"
 )
 ```
-为导入的包设置别名, 直接在导入包时，直接在报名前面添加别名，用空格隔开
+为导入的包设置别名，直接在导入包时，直接在报名前面添加别名，用空格隔开
 ```
 import (
   f "fmt"
@@ -556,39 +566,39 @@ github.com/ksarch-saas/cc/controller
 
 # 12 错误和异常
 ## 12.1 Python
-Python中用经典的 try/except 捕获异常
+Python 中用经典的 try/except 捕获异常
 ```
 try:
-<语句>        #运行别的代码
-except <异常名称>：
-<语句>        #
-except <异常名称>，<数据>:
-<语句>        #如果引发了指定名称的异常，获得附加的数据
+《语句》        #运行别的代码
+except 《异常名称》：
+《语句》        #
+except 《异常名称》，《数据》:
+《语句》        #如果引发了指定名称的异常，获得附加的数据
 ```
 还提供了 else 和 finally
 
-如果没发生异常的执行else语句块，finally块的代码无论是否捕获异常都会执行
+如果没发生异常的执行 else 语句块，finally 块的代码无论是否捕获异常都会执行
 
-Python内建了很全面的异常类型名称，同时能自定义异常类型
+Python 内建了很全面的异常类型名称，同时能自定义异常类型
 
 ## 12.2 Golang
 
-Golang里没有用经典的 try/except捕获异常。
+Golang 里没有用经典的 try/except 捕获异常。
 
-Golang提供两种错误处理方式
+Golang 提供两种错误处理方式
 
-> * 函数返回error类型对象判断错误
-> * panic异常
+> * 函数返回 error 类型对象判断错误
+> * panic 异常
 
-一般情况下在Go里只使用error类型判断错误，Go官方希望开发者能够很清楚的掌控所有的异常，在每一个可能出现异常的地方都返回或判断error是否存在。
+一般情况下在 Go 里只使用 error 类型判断错误，Go 官方希望开发者能够很清楚的掌控所有的异常，在每一个可能出现异常的地方都返回或判断 error 是否存在。
 
-error是一个内置的接口类型
+error 是一个内置的接口类型
 ```
 type error interface {
 	Error() string
 }
 ```
-通常，使用error异常处理类似这样：
+通常，使用 error 异常处理类似这样：
 ```
 package main
 
@@ -596,26 +606,26 @@ import "fmt"
 
 func foo(i int, j int) (r int, err error) {
     if j == 0 {
-        err = fmt.Errorf("参数2不能为 %d", j) //给err变量赋值一个error对象
-        return //返回r和err，因为定义了返回值变量名，所以不需要在这里写返回变量
+        err = fmt.Errorf("参数 2 不能为 %d", j) //给 err 变量赋值一个 error 对象
+        return //返回 r 和 err，因为定义了返回值变量名，所以不需要在这里写返回变量
     }
 
-    return i / j, err //如果没有赋值error给err变量，err是nil
+    return i / j, err //如果没有赋值 error 给 err 变量，err 是 nil
 }
 
 func main() {
-    //传递add函数和两个数字，计算相加结果
+    //传递 add 函数和两个数字，计算相加结果
     n, err := foo(100, 0)
-    if err != nil { //判断返回的err变量是否为nil，如果不是，说明函数调用出错，打印错误内容
+    if err != nil { //判断返回的 err 变量是否为 nil，如果不是，说明函数调用出错，打印错误内容
         println(err.Error())
     } else {
         println(n)
     }
 }
 ```
-panic可以手工调用，但是Golang官方建议尽量不要使用panic，每一个异常都应该用error对象捕获。
+panic 可以手工调用，但是 Golang 官方建议尽量不要使用 panic，每一个异常都应该用 error 对象捕获。
 
-Go语言在一些情况下会触发内建的panic，例如 0 除、数组越界等，修改一下上面的例子，我们让函数引起0除panic
+Go 语言在一些情况下会触发内建的 panic，例如 0 除、数组越界等，修改一下上面的例子，我们让函数引起 0 除 panic
 ```
 package main
 
@@ -624,7 +634,7 @@ func foo(i int, j int) (r int) {
 }
 
 func main() {
-	//传递add函数和两个数字，计算相加结果
+	//传递 add 函数和两个数字，计算相加结果
 	n := foo(100, 0)
 	println(n)
 }
@@ -639,27 +649,27 @@ main.main()
         /lang.go:9 +0x12
 exit status 2
 ```
-手工panic可以这样:
+手工 panic 可以这样：
 ```
 func foo(i int, j int) (r int) {
 	if j == 0 {
-		panic("panic说明: j为0")
+		panic("panic 说明：j 为 0")
 	}
 	return i / j
 }
 ```
-运行后，可以看到，错误消息的第一句:
+运行后，可以看到，错误消息的第一句：
 
-panic: panic说明: j为0
+panic: panic 说明：j 为 0
 
 # 13 面向对象
 ## 13.1 Python
 Python 完全支持面向对象的。
 ## 13.2 Golang
 
-尽管Go语言允许面向对象的风格编程，但是本身并不是面向对象的
+尽管 Go 语言允许面向对象的风格编程，但是本身并不是面向对象的
 
-官方FAQ原文
+官方 FAQ 原文
 ```
 Is Go an object-oriented language?
 
@@ -668,14 +678,14 @@ Yes and no. Although Go has types and methods and allows an object-oriented styl
 # 14 多线程
 ## 14.1 Python
 
-> * 使用thread模块中的start_new_thread()函数
-> * 使用threading模块创建线程
+> * 使用 thread 模块中的 start_new_thread()函数
+> * 使用 threading 模块创建线程
 
 ## 14.2 Golang
 
-用关键 go创建协程goroutine
+用关键 go 创建协程 goroutine
 
-在go关键字后指定函数，将会开启一个协程运行该函数。
+在 go 关键字后指定函数，将会开启一个协程运行该函数。
 ```
 package main
 
@@ -701,7 +711,7 @@ func main() {
     time.Sleep(6 * time.Second)
 }
 ```
-Go语言中，协程之间的通信是通过channel实现的：
+Go 语言中，协程之间的通信是通过 channel 实现的：
 ```
 package main
 
@@ -710,17 +720,17 @@ import (
     "time"
 )
 
-//接受一个chan类型的参数c
+//接受一个 chan 类型的参数 c
 func foo(c chan int) {
-    time.Sleep(1 * time.Second) //等待1秒
-    c <- 1024                   //向c中写入数字
+    time.Sleep(1 * time.Second) //等待 1 秒
+    c <- 1024                   //向 c 中写入数字
 }
 
 func main() {
-    c := make(chan int) //创建chan变量c
-    go foo(c)           //在子写成中运行函数foo，并传递变量c
+    c := make(chan int) //创建 chan 变量 c
+    go foo(c)           //在子写成中运行函数 foo，并传递变量 c
     fmt.Println("wait chan 'c' for 1 second")
-    fmt.Println(<-c) //取出chan 'c'的值（取值时，如果c中无值，主县城会阻塞等待）
+    fmt.Println(<-c) //取出 chan 'c'的值（取值时，如果 c 中无值，主县城会阻塞等待）
 }
 ```
 # 15 多行文本
@@ -734,6 +744,6 @@ func main() {
 "``"
 # 16 interface
 ```
-KFC的招牌就是一个接口，挂了KFC的招牌，我们不用进去就知道他家卖哪些食物，就可以直接去点上校鸡块、黄金烤鸡腿堡。没有挂这个招牌，就算卖的东西和KFC一模一样，我们不进去看菜单就不会知道。
+KFC 的招牌就是一个接口，挂了 KFC 的招牌，我们不用进去就知道他家卖哪些食物，就可以直接去点上校鸡块、黄金烤鸡腿堡。没有挂这个招牌，就算卖的东西和 KFC 一模一样，我们不进去看菜单就不会知道。
 ```
 http://soiiy.com/go/12201.html
