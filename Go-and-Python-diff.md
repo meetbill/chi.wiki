@@ -362,6 +362,16 @@ if err := foo(); err != nil {
     println("发生一些错误")
 }
 ```
+
+```
+if age == 25 {
+    fmt.Println("true")
+} else if age < 25 {
+    fmt.Println("too small")
+} else {
+    fmt.Println("too big")
+}
+```
 与 Python 不同，逻辑与用 &&， 逻辑或用||
 
 # 8 循环语句
