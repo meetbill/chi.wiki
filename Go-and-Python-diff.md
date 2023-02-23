@@ -1,8 +1,11 @@
 <!-- vim-markdown-toc GFM -->
 
-* [1 字符编码](#1-字符编码)
+* [0 环境变量](#0-环境变量)
     * [1.1 Python](#11-python)
     * [1.2 Golang](#12-golang)
+* [1 字符编码](#1-字符编码)
+    * [1.1 Python](#11-python-1)
+    * [1.2 Golang](#12-golang-1)
 * [2 保留字（关键字）](#2-保留字关键字)
     * [2.1 Python](#21-python)
     * [2.2 Golang](#22-golang)
@@ -64,6 +67,19 @@ Go 和 Python，一个是静态语言一个是动态语言，从各个方面来�
 
 为了便于阅读，文中涉及代码都采用尽量简单的语句呈现
 
+# 0 环境变量
+## 1.1 Python
+```
+export PYTHONPATH=$(pwd):$PYTHONPATH
+```
+## 1.2 Golang
+
+```
+...
+GOMOD="/xxx/go.mod"
+...
+
+```    
 # 1 字符编码
 ## 1.1 Python
 > * Python2 中默认的编码格式是 ASCII 格式，程序文件中如果包含中文字符（包括注释部分）需要在文件开头加上 # -*- coding: UTF-8 -*- 或者 #coding=utf-8 就行了
