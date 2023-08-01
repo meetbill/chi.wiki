@@ -771,6 +771,57 @@ Is Go an object-oriented language?
 
 Yes and no. Although Go has types and methods and allows an object-oriented style of programming, there is no type hierarchy. The concept of “interface” in Go provides a different approach that we believe is easy to use and in some ways more general. There are also ways to embed types in other types to provide something analogous—but not identical—to subclassing. Moreover, methods in Go are more general than in C++ or Java: they can be defined for any sort of data, even built-in types such as plain, “unboxed” integers. They are not restricted to structs (classes).
 ```
+struct 类似 python class
+> 简单例子
+```
+type User struct {
+    username string 
+}
+
+func (u *User) SetUsername(username string){
+    u.username = username ;
+}
+```
+> 复杂例子
+```
+// 1 :[接口声明] 定义了 interface I
+type I interface {    
+    Get() int
+    Set(int)
+}
+
+// 2 :用 struct S 实现了 I 定义的两个方法
+type S struct {
+    Age int
+}
+
+func(s S) Get()int {
+    return s.Age
+}
+
+func(s *S) Set(age int) {
+    s.Age = age
+}
+
+// 3 [接口初始化]
+func f(i I){
+    i.Set(10)
+    fmt.Println(i.Get())
+}
+
+func main() {
+    // 3 [接口初始化]
+    var s I
+    s = S{} 
+
+    // 4 [接口方法调用]
+    f(&s)
+    s.Get()
+}
+```
+* GO 语言的接口在命名时，一般会在接口后面加 "er"
+* 小写开头的方法类似 Python 的 self._xxxx 方法
+
 # 14 多线程
 ## 14.1 Python
 
