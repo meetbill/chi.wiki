@@ -23,6 +23,7 @@
     * [6.2 Golang](#62-golang)
         * [6.2.1 切片转为字符串，字符串转切片](#621-切片转为字符串字符串转切片)
         * [6.2.2 json](#622-json)
+        * [6.2.3 map 类型值是 interface{} 时获取值方法](#623-map-类型值是-interface-时获取值方法)
 * [7 条件语句](#7-条件语句)
     * [7.1 Python](#71-python)
     * [7.2 Golang](#72-golang)
@@ -344,6 +345,17 @@ json.Unmarshal() 函数会根据一个约定的顺序查找目标结构中的字
 
 > * 一个包含 Foo 标签的字段（不区分大小写）；
 > * 一个名为 Foo 或者除了首字母其他字母不区分大小写的名为 Foo 的字段（这些字段在类型声明中必须都是以大写字母开头、可被外部访问的公开字段）。
+
+### 6.2.3 map 类型值是 interface{} 时获取值方法
+
+```
+idcMap.(map[string]interface{})["idc"]
+```
+
+否则会报
+```
+type interface {} does not support indexing
+```
 
 # 7 条件语句
 ## 7.1 Python
