@@ -35,6 +35,20 @@ func main() {
 	http.ListenAndServe(":3333", r)
 }
 ```
+> http.ListenAndServe
+```
+// ListenAndServe listens on the TCP network address addr and then calls
+// Serve with handler to handle requests on incoming connections.
+// Accepted connections are configured to enable TCP keep-alives.
+//
+// The handler is typically nil, in which case the DefaultServeMux is used.
+//
+// ListenAndServe always returns a non-nil error.
+func ListenAndServe(addr string, handler Handler) error {
+ server := &Server{Addr: addr, Handler: handler}
+ return server.ListenAndServe()
+}
+```
 > log
 ```
 2023/10/14 21:38:20 [xxx/U6SRolBg6c-000001] "GET http://127.0.0.1:3333/ HTTP/1.1" from 127.0.0.1:12644 - 200 11B in 11.747µs
