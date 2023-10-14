@@ -11,7 +11,8 @@
 >   * PUT/POST/DELETE method 需要大写
 > * versions - Demo of chi/render subpkg
 
-# helloworld
+# 1 helloworld
+## 1.1 代码
 ```
 package main
 
@@ -35,7 +36,14 @@ func main() {
 	http.ListenAndServe(":3333", r)
 }
 ```
-> http.ListenAndServe
+
+> log
+```
+2023/10/14 21:38:20 [xxx/U6SRolBg6c-000001] "GET http://127.0.0.1:3333/ HTTP/1.1" from 127.0.0.1:12644 - 200 11B in 11.747µs
+2023/10/14 21:38:22 [xxx/U6SRolBg6c-000002] "GET http://127.0.0.1:3333/ HTTP/1.1" from 127.0.0.1:12649 - 200 11B in 7.12µs
+```
+## 1.2 代码解读
+### 1.2.1 http.ListenAndServe
 ```
 // ListenAndServe listens on the TCP network address addr and then calls
 // Serve with handler to handle requests on incoming connections.
@@ -49,8 +57,14 @@ func ListenAndServe(addr string, handler Handler) error {
  return server.ListenAndServe()
 }
 ```
-> log
+### 1.2.2 原生 http.Handler
+先来了解一下 http.Handler (处理器)，
 ```
-2023/10/14 21:38:20 [xxx/U6SRolBg6c-000001] "GET http://127.0.0.1:3333/ HTTP/1.1" from 127.0.0.1:12644 - 200 11B in 11.747µs
-2023/10/14 21:38:22 [xxx/U6SRolBg6c-000002] "GET http://127.0.0.1:3333/ HTTP/1.1" from 127.0.0.1:12649 - 200 11B in 7.12µs
+type Handler interface {
+ ServeHTTP(ResponseWriter, *Request)
+}
 ```
+它被定义为一个拥有 ServeHTTP 方法的接口，也就是说任何类型，只要实现了 ServeHTTP 方法，就实现了 http.Handler 接口。
+
+ServeHTTP 方法会读取 *Request 信息，并且向 ResponseWriter 写入 header 与 body 内容。
+
