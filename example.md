@@ -12,6 +12,29 @@
 > * versions - Demo of chi/render subpkg
 
 # helloworld
+```
+package main
+
+import (
+	"net/http"
+
+	"github.com/go-chi/chi/v5"
+	"github.com/go-chi/chi/v5/middleware"
+)
+
+func main() {
+	r := chi.NewRouter()
+	r.Use(middleware.RequestID)
+	r.Use(middleware.Logger)
+	r.Use(middleware.Recoverer)
+
+	r.Get("/", func(w http.ResponseWriter, r *http.Request) {
+		w.Write([]byte("hello world"))
+	})
+
+	http.ListenAndServe(":3333", r)
+}
+```
 > log
 ```
 2023/10/14 21:38:20 [xxx/U6SRolBg6c-000001] "GET http://127.0.0.1:3333/ HTTP/1.1" from 127.0.0.1:12644 - 200 11B in 11.747µs
