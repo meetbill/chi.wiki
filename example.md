@@ -1,4 +1,4 @@
-> * custom-handler - (自定义 handler)
+> * custom-handler - （自定义 handler）
 > * custom-method - Add a custom HTTP method
 > * fileserver - Easily serve static files
 > * graceful - Graceful context signaling and server shutdown
@@ -10,6 +10,19 @@
 > * todos-resource - Struct routers/handlers, an example of another code layout style
 >   * PUT/POST/DELETE method 需要大写
 > * versions - Demo of chi/render subpkg
+
+
+<!-- vim-markdown-toc GFM -->
+
+* [1 helloworld](#1-helloworld)
+    * [1.1 代码](#11-代码)
+    * [1.2 代码解读](#12-代码解读)
+        * [1.2.1 http.ListenAndServe](#121-httplistenandserve)
+        * [1.2.2 原生 http.Handler](#122-原生-httphandler)
+        * [1.2.3 ResponseWriter](#123-responsewriter)
+    * [1.3 net/http 例子](#13-nethttp-例子)
+
+<!-- vim-markdown-toc -->
 
 # 1 helloworld
 ## 1.1 代码
@@ -58,7 +71,7 @@ func ListenAndServe(addr string, handler Handler) error {
 }
 ```
 ### 1.2.2 原生 http.Handler
-先来了解一下 http.Handler (处理器)，
+先来了解一下 http.Handler （处理器），
 ```
 type Handler interface {
  ServeHTTP(ResponseWriter, *Request)
@@ -67,6 +80,14 @@ type Handler interface {
 它被定义为一个拥有 ServeHTTP 方法的接口，也就是说任何类型，只要实现了 ServeHTTP 方法，就实现了 http.Handler 接口。
 
 ServeHTTP 方法会读取 *Request 信息，并且向 ResponseWriter 写入 header 与 body 内容。
+
+### 1.2.3 ResponseWriter
+ResponseWriter 接口被 HTTP 处理程序用来构建一个 HTTP 响应。它提供了三个函数来设置响应参数
+
+> * Header - 用于编写响应头
+> * Write([]byte) - 用于写入响应的正文
+> * WriteHeader(statusCode int) - 用于写入 http 状态码
+
 ## 1.3 net/http 例子
 ```
 package main
@@ -103,4 +124,3 @@ $ curl http://localhost:9999/hello
 Header["Accept"] = ["*/*"]
 Header["User-Agent"] = ["curl/7.54.0"]
 ```
-
