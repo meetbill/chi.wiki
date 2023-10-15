@@ -20,7 +20,9 @@
         * [1.2.1 http.ListenAndServe](#121-httplistenandserve)
         * [1.2.2 原生 http.Handler](#122-原生-httphandler)
         * [1.2.3 ResponseWriter](#123-responsewriter)
+        * [1.2.4 fmt.Fprintf](#124-fmtfprintf)
     * [1.3 net/http 例子](#13-nethttp-例子)
+        * [1.3.1 log](#131-log)
 
 <!-- vim-markdown-toc -->
 
@@ -111,6 +113,16 @@ func JSONExample(w http.ResponseWriter, r *http.Request) {
 }
 ```
 
+### 1.2.4 fmt.Fprintf
+
+```
+func Fprintf(w io.Writer, format string, a ...interface{}) (n int, err error)
+```
+fmt.Fprintf() 依据指定的格式向第一个参数内写入字符串，第一参数必须实现了 io.Writer 接口。
+
+Fprintf() 能够写入任何类型，只要其实现了 Write 方法，包括 os.Stdout,文件（例如 os.File），管道，网络连接，通道等等。
+
+
 ## 1.3 net/http 例子
 ```
 package main
@@ -147,3 +159,13 @@ $ curl http://localhost:9999/hello
 Header["Accept"] = ["*/*"]
 Header["User-Agent"] = ["curl/7.54.0"]
 ```
+
+### 1.3.1 log
+
+log 提供了三组函数：
+
+* Print/Printf/Println：正常输出日志；
+* Panic/Panicf/Panicln：输出日志后，以拼装好的字符串为参数调用 panic；
+* Fatal/Fatalf/Fatalln：输出日志后，调用 os.Exit(1)退出程序。
+
+命名比较容易辨别，带 f 后缀的有格式化功能，带 ln 后缀的会在日志后增加一个换行符。
