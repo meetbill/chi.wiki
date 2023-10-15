@@ -67,7 +67,7 @@ type Handler interface {
 它被定义为一个拥有 ServeHTTP 方法的接口，也就是说任何类型，只要实现了 ServeHTTP 方法，就实现了 http.Handler 接口。
 
 ServeHTTP 方法会读取 *Request 信息，并且向 ResponseWriter 写入 header 与 body 内容。
-## 1.3 例子
+## 1.3 net/http 例子
 ```
 package main
 
