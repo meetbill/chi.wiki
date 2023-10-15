@@ -88,6 +88,29 @@ ResponseWriter 接口被 HTTP 处理程序用来构建一个 HTTP 响应。它�
 > * Write([]byte) - 用于写入响应的正文
 > * WriteHeader(statusCode int) - 用于写入 http 状态码
 
+> 设置 http 状态码
+```
+func redirect(w http.ResponseWriter, r *http.Request) {
+    w.Header().Set("location", "https://www.baidu.com")
+    w.WriteHeader(302)
+}
+```
+> 设置返回值
+```
+func JSONExample(w http.ResponseWriter, r *http.Request) {
+    w.Header().Set("Content-Type", "application/json")
+    post := &post{
+        User:    "mc",
+        Threads: []string{"first", "second", "third", "fourth", "fifth"},
+    }
+    json, err := json2.Marshal(post)
+    if err != nil {
+        return
+    }
+    w.Write(json)
+}
+```
+
 ## 1.3 net/http 例子
 ```
 package main
