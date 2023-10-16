@@ -35,12 +35,13 @@ Welcome to the chi wiki!
 
 > 项目初始化
 ```
-$ mkdir chi_demo
-$ cd chi_demo/
+$ project_name="chi_demo"
+$ mkdir ${project_name}
+$ cd ${project_name}
 
-$ mkdir -p github.com/meetbill/chi_demo
-$ cd github.com/meetbill/chi_demo
-$ go mod init  github.com/meetbill/chi_demo
+$ mkdir -p github.com/meetbill/${project_name}
+$ cd github.com/meetbill/${project_name}
+$ go mod init  github.com/meetbill/${project_name}
 ```
 
 > Redis
