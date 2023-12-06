@@ -67,4 +67,26 @@ go clean -testcache // Delete all cached test results
 ```
 3. 设置 GOCACHE 环境变量。GOCACHE 指定了 go 命令执行时缓存的路径，以便之后被复用。 设置 GOCACHE=off 即可禁用缓存。
 
+# 4 gomock
+## 4.1 目录
+```
+├── component
+│   └── x1_instance
+│       ├── interface.go
+│       ├── x1_instance.go
+│       └── x1_instance_test.go
+├── sdk
+│   └── x1_resource
+│       ├── const.go
+│       ├── interface.go
+│       └── x1_resouce_sdk.go
+├── utils
+│   └── unittest
+│       ├── compmock
+│       │   └── x1_instance_mock.go
+│       └── sdkmock
+│           └── x1_instance_mock.go
+└── x1-base.go
+```
+
 
