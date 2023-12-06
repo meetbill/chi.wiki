@@ -89,4 +89,73 @@ go clean -testcache // Delete all cached test results
 └── x1-base.go
 ```
 
+> component/x1_instance/x1_instance_test.go
+```
+func TestCreateInstance(t *testing.T) {
+	ctx, cancel := context.WithCancel(context.Background())
+	defer cancel()
+
+	ctrl := gomock.NewController(t)
+	defer ctrl.Finish()
+
+	mockX1InstanceSDK := sdkmock.NewMockX1ResourceService(ctrl)
+	mockX1InstanceSDK.EXPECT().CreateInstance(ctx, gomock.Any()).AnyTimes().DoAndReturn(
+		func(ctx context.Context, req *x1ResourceSDK.CreateInstanceReq) (rsp *x1ResourceSDK.CreateInstanceResponse, err error) {
+			if req.Items[0].Spec.MemoryCapacityInMB != 256 {
+				return nil, errors.New("Create tiny reqeust failed")
+			}
+
+			rsp = &x1ResourceSDK.CreateInstanceResponse{
+				Message:   "",
+				Code:      0,
+				Requestid: "",
+				OrderId:   TestOrderID,
+				Status:    "",
+				ErrMsg:    "",
+			}
+			return rsp, nil
+		})
+
+	testComponent := &component{}
+	testComponent.x1ResourceSdk = mockX1InstanceSDK
+	x1Request := CreateInstanceParams{
+		AppID:        TestAppID,
+		UserID:       TestIamUserID,
+		Product:      TestProduct,
+		ImageID:      TestImageID,
+		VpcID:        TestVpcID,
+		LogicalZone:  TestLogicalZone,
+		Azone:        TestAzone,
+		StoreType:    TestStoreType,
+		ResouceType:  TestResouceType,
+		Priority:     TestPriority,
+		X1TaskID:     "",
+		CustomLabels: nil,
+		NodeType:     TestNodeType,
+	}
+
+	item := &CreateInstanceParamsItem{
+		Spec: specification.Specification{
+			AvailableVolume:      1,
+			Name:                 "",
+			CPUCount:             1,
+			MemoryCapacityInGB:   1,
+			RootDiskCapacityInGB: 20,
+			DataDiskCapacityInGB: 20,
+		},
+		Engine:          "redis",
+		Count:           1,
+		DeploySetID:     TestDeploySetID,
+		SecurityGroupID: TestSecurityGroupID,
+		EntityIDs:       nil,
+	}
+	x1Request.Items = append(x1Request.Items, *item)
+	orderID, err := testComponent.CreateInstance(ctx, &x1Request)
+	if orderID != TestOrderID {
+		t.Errorf("Unexpected error: %v", err)
+	}
+
+}
+```
+
 
