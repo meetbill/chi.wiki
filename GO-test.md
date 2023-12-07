@@ -176,11 +176,15 @@ func TestMockX1ResourceServiceCreateInstance(t *testing.T) {
 	defer ctrl.Finish()
 
 	mock := NewMockX1ResourceService(ctrl)
+        // 预期行为
 	mock.EXPECT().CreateInstance(gomock.Any(), gomock.Any()).Return(&x1_resource.CreateInstanceResponse{}, nil)
 
+        // 调用 mock 方法
 	ctx := context.Background()
 	req := &x1_resource.CreateInstanceReq{}
 	resp, err := mock.CreateInstance(ctx, req)
+
+        // 验证结果  
 	if err != nil {
 		t.Fatalf("CreateInstance() error: %v", err)
 	}
