@@ -85,6 +85,7 @@ go clean -testcache // Delete all cached test results
 │       ├── compmock
 │       │   └── x1_instance_mock.go
 │       └── sdkmock
+│           ├── x1_instance_mock_test.go
 │           └── x1_instance_mock.go
 └── x1-base.go
 ```
@@ -155,6 +156,37 @@ func TestCreateInstance(t *testing.T) {
 		t.Errorf("Unexpected error: %v", err)
 	}
 
+}
+```
+
+> utils/unittest/sdkmock/x1_instance_mock_test.go
+```
+package sdkmock
+
+import (
+	"context"
+	"testing"
+
+	"github.com/golang/mock/gomock"
+	"sdk/x1_resource"
+)
+
+func TestMockX1ResourceServiceCreateInstance(t *testing.T) {
+	ctrl := gomock.NewController(t)
+	defer ctrl.Finish()
+
+	mock := NewMockX1ResourceService(ctrl)
+	mock.EXPECT().CreateInstance(gomock.Any(), gomock.Any()).Return(&x1_resource.CreateInstanceResponse{}, nil)
+
+	ctx := context.Background()
+	req := &x1_resource.CreateInstanceReq{}
+	resp, err := mock.CreateInstance(ctx, req)
+	if err != nil {
+		t.Fatalf("CreateInstance() error: %v", err)
+	}
+	if resp == nil {
+		t.Fatalf("CreateInstance() resp is nil")
+	}
 }
 ```
 
