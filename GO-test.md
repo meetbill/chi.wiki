@@ -67,13 +67,15 @@ go clean -testcache // Delete all cached test results
 ```
 3. 设置 GOCACHE 环境变量。GOCACHE 指定了 go 命令执行时缓存的路径，以便之后被复用。 设置 GOCACHE=off 即可禁用缓存。
 
-# 4 gomock
-## 4.1 安装
+# 4 单元测试工具
+Golang Mock”三剑客“ gomock、monkey、sqlmock
+# 5 gomock
+## 5.1 安装
 ```
 $ go get -u github.com/golang/mock/gomock
 $ go install github.com/golang/mock/mockgen
 ```
-## 4.2 目录
+## 5.2 目录
 ```
 ├── component
 │   └── x1_instance
@@ -94,11 +96,11 @@ $ go install github.com/golang/mock/mockgen
 │           └── x1_instance_mock.go
 └── x1-base.go
 ```
-### 4.2.1 生成 mock.go
+### 5.2.1 生成 mock.go
 ```
 mockgen -source=interface.go -destination=./x1_instance_mock.go
 ```
-### 4.2.2 测试代码
+### 5.2.2 测试代码
 > component/x1_instance/x1_instance_test.go
 ```
 func TestCreateInstance(t *testing.T) {
