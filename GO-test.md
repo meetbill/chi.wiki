@@ -204,3 +204,26 @@ func TestMockX1ResourceServiceCreateInstance(t *testing.T) {
 	}
 }
 ```
+模板
+```
+func TestMockDbrsService<FUNC>(t *testing.T) {
+	// Set up mocks.
+	ctrl := gomock.NewController(t)
+	defer ctrl.Finish()
+	mockDbrsService := NewMockDbrsService(ctrl)
+	mockDbrsService.EXPECT().<FUNC>(gomock.Any(), gomock.Any()).Return(&dbrs.<RSP>{}, nil)
+
+	// Set up calls.
+	ctx := context.Background()
+	req := &dbrs.<REQ>{}
+	resp, err := mockDbrsService.<FUNC>(ctx, req)
+
+	// Verify results.
+	if err != nil {
+		t.Fatalf("<FUNC>() error: %v", err)
+	}
+	if resp == nil {
+		t.Fatalf("<FUNC>() resp is nil")
+	}
+}
+```
