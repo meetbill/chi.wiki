@@ -204,5 +204,3 @@ func TestMockX1ResourceServiceCreateInstance(t *testing.T) {
 	}
 }
 ```
-
-
