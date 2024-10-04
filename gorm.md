@@ -63,6 +63,7 @@ NOTICE: 2022-05-16 16:56:43.93239879 MySQL appname[vm-manager] uri[vm_unit] serv
 ## 2.1 定义表结构
 > interface.go
 ```
+package x1resource
 type OrderApplyBccResource struct {
 	Id                    int       `gorm:"column:id;AUTO_INCREMENT;primary_key" json:"id"`
 	OrderId               string    `gorm:"column:order_id;NOT NULL" json:"order_id"`
@@ -76,5 +77,33 @@ type OrderApplyBccResource struct {
 
 func (OrderApplyBccResource) TableName() string {
 	return "order_apply_bcc_resource"
+}
+```
+> order_apply_bcc_resource.go
+```
+package x1resource
+
+import "context"
+
+func OrderApplyBccResourceGetByCond(ctx context.Context, fmtCond string, vals ...interface{}) (*OrderApplyBccResource, error) {
+	var orderApplyBccResource OrderApplyBccResource
+	err := resource.GetOneByCond(ctx, &orderApplyBccResource, fmtCond, vals...)
+	if err != nil {
+		return nil, err
+	}
+	return &orderApplyBccResource, nil
+}
+
+func OrderApplyBccResourceGetAllByCond(ctx context.Context, fmtCond string, vals ...interface{}) ([]*OrderApplyBccResource, error) {
+	var orderApplyBccResources []*OrderApplyBccResource
+	err := resource.GetAllByCond(ctx, &orderApplyBccResources, fmtCond, vals...)
+	if err != nil {
+		return nil, err
+	}
+	return orderApplyBccResources, nil
+}
+
+func OrderApplyBccResourceSave(ctx context.Context, dataPtr []*OrderApplyBccResource) error {
+	return resource.FullSaveAssociationsSave(ctx, dataPtr)
 }
 ```
