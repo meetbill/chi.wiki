@@ -62,6 +62,37 @@ NOTICE: 2022-05-16 16:56:43.93239879 MySQL appname[vm-manager] uri[vm_unit] serv
 # 2 实践
 ## 2.1 直接调用 gorm
 部署集例子
+> dao
+```
+// Dao 结构体
+type DeploysetDao struct {
+	BaseDbDao
+}
+
+// Dao 初始化
+func NewDeploysetDao() *DeploysetDao {
+	return &DeploysetDao{
+		BaseDbDao: NewDbDao("vm_deployset", resource.MySQLClientUser),
+	}
+}
+
+// 表结构体
+type Deployset struct {
+	Name         string    `json:"name"            gorm:"column:name;primaryKey"`
+	Pool         string    `json:"pool"            gorm:"column:pool"`
+	Zone         string    `json:"zone"            gorm:"column:zone"`
+	TemplateName string    `json:"template_name"   gorm:"column:template_name"`
+	ReservedNum  int       `json:"reserved_num"    gorm:"column:reserved_num"`
+	UpdateTime   time.Time `json:"update_time"     gorm:"column:update_time"`
+	CreateTime   time.Time `json:"create_time"     gorm:"column:create_time"`
+}
+
+// TableName 自定义表名 为 gorm 使用
+func (x *Deployset) TableName() string {
+	return "vm_deployset"
+}
+```
+> service
 ```
 // Create
 func CreateDeployset(ctx context.Context, params *deployset_params.CreateRequest) (*dao.Deployset, error) {
