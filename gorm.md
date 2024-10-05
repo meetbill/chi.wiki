@@ -2,7 +2,7 @@
 ```
 当前 x1 项目中使用
 ```
-1 # 使用
+# 1 使用
 ```
 package main
 
@@ -49,7 +49,7 @@ func main() {
 }
 ```
 
-1.1 ## update
+## 1.1 update
 https://gorm.io/docs/update.html
 
 ```
@@ -60,7 +60,129 @@ updateRes := session.Model(&unit).Where("status = ?", old_status).Update("status
 NOTICE: 2022-05-16 16:56:43.93239879 MySQL appname[vm-manager] uri[vm_unit] service[mysql] req_len[109] res_len[0] errno[0] retry[0/0] cost[1.052] api[vm_unit] log_type[E_SUM] logid[3599249718] caller[MySQL] method[Exec] protocol[mysql] balance[Random] user_ip[192.168.232.21] local_ip[192.168.236.15] idc[test] remote_ip[192.168.232.21:3306] remote_idc[default] remote_host[] uniqid[] talk[1.043] connect[0.009] write[0] read[1.043] pack[0] unpack[0] req_start_time[1652691403931] talk_start_time[1652691403931] errmsg[nil] dnslookup[0] reuse[1] sql[/* {"log_id":"3599249718","xdb_comment":"1"} */ UPDATE `vm_unit` SET `status`=? WHERE status = ? AND `id` = ?] sql_args[["SERVING","NEW",1]] message[]
 ```
 # 2 实践
-## 2.1 定义表结构
+## 2.1 直接调用 gorm
+部署集例子
+```
+// Create
+func CreateDeployset(ctx context.Context, params *deployset_params.CreateRequest) (*dao.Deployset, error) {
+	var deployset dao.Deployset
+	deployset.Name = params.Pool + "_" + params.Zone + "_" + params.Flag
+	deployset.Pool = params.Pool
+	deployset.Zone = params.Zone
+	deployset.TemplateName = params.TemplateName
+	deployset.ReservedNum = params.ReservedNum
+
+	deployset.UpdateTime = time.Now()
+	deployset.CreateTime = time.Now()
+
+	ctx = mysql.ContextWithTableName(ctx, "vm_deployset")
+	session := resource.OrmClient.WithContext(ctx)
+	createRes := session.Create(&deployset)
+
+	if createRes.Error != nil {
+		return nil, createRes.Error
+	}
+	return &deployset, nil
+}
+
+// Delete
+func DeleteDeployset(ctx context.Context, params *deployset_params.DeleteRequest) error {
+	var deployset dao.Deployset
+
+	ctx = mysql.ContextWithTableName(ctx, "vm_deployset")
+	session := resource.OrmClient.WithContext(ctx)
+	deleteRes := session.Where("name = ?", params.Name).Delete(&deployset)
+	if deleteRes.Error != nil {
+		return deleteRes.Error
+	} else if deleteRes.RowsAffected != 1 {
+		return errors.New("delete row fail , RowsAffected !=1 ")
+	}
+	return nil
+}
+
+// Modify
+func ModifyDeployset(ctx context.Context, params *deployset_params.ModifyRequest) error {
+	var deployset dao.Deployset
+	deployset.Name = params.Name
+
+	// https://gorm.io/zh_CN/docs/update.html
+	// 根据 `struct` 更新属性，只会更新非零值的字段
+	ctx = mysql.ContextWithTableName(ctx, "vm_deployset")
+	session := resource.OrmClient.WithContext(ctx)
+	updateRes := session.Model(&deployset).
+		Where("name = ?", params.Name).
+		Updates(dao.Deployset{TemplateName: params.TemplateName,
+			ReservedNum: params.ReservedNum, UpdateTime: time.Now()})
+	if updateRes.Error != nil {
+		return updateRes.Error
+	} else if updateRes.RowsAffected != 1 {
+		return errors.New("update row fail , RowsAffected!=1")
+	}
+	return nil
+}
+
+// List
+func ListDeployset(ctx context.Context, params *deployset_params.ListRequest) ([]dao.Deployset, int64, error) {
+	var deploysets []dao.Deployset
+
+	ctx = mysql.ContextWithTableName(ctx, "vm_deployset")
+	session := resource.OrmClient.WithContext(ctx)
+	if params.Name != "" {
+		session = session.Where("name LIKE ?", "%"+params.Name+"%")
+	}
+	if params.Pool != "" {
+		session = session.Where("pool = ?", params.Pool)
+	}
+	if params.Zone != "" {
+		session = session.Where("Zone = ?", params.Zone)
+	}
+	if params.TemplateName != "" {
+		session = session.Where("template_name = ?", params.TemplateName)
+	}
+
+	// 分页
+	// https://gorm.io/zh_CN/docs/scopes.html
+	page := params.PageIndex
+	if page == 0 {
+		page = 1
+	}
+
+	pageSize := params.PageSize
+	switch {
+	case pageSize > 100:
+		pageSize = 100
+	case pageSize <= 0:
+		pageSize = 10
+	}
+
+	var count int64 = 0
+	offset := (page - 1) * pageSize
+	queryRes := session.Offset(offset).Limit(pageSize).Find(&deploysets).Offset(-1).Limit(-1).Count(&count)
+	if queryRes.Error != nil {
+		return nil, 0, queryRes.Error
+	}
+	return deploysets, count, nil
+}
+
+// Detail
+func DetailDeployset(ctx context.Context, params *deployset_params.DetailRequest) (*dao.Deployset, error) {
+	// 参数
+	var deployset dao.Deployset
+
+	// 获取数据
+	ctx = mysql.ContextWithTableName(ctx, "vm_deployset")
+	session := resource.OrmClient.WithContext(ctx)
+	queryRes := session.Where("name = ?", params.Name).Find(&deployset)
+	if queryRes.Error != nil {
+		return nil, queryRes.Error
+	} else if queryRes.RowsAffected < 1 {
+		return nil, errors.New("query row fail , RowsAffected<1")
+	}
+
+	return &deployset, nil
+}
+```
+## 2.2 gdp
 > interface.go
 ```
 package x1resource
