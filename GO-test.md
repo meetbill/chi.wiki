@@ -227,3 +227,6 @@ func TestMockDbrsService<FUNC>(t *testing.T) {
 	}
 }
 ```
+
+# sql mock
+https://github.com/DATA-DOG/go-sqlmock
