@@ -3,6 +3,7 @@ Welcome to the chi wiki!
 ```
 (1) 下载
 下载地址：https://golang.google.cn/dl/
+        https://go.dev/dl/
 包：go1.17.5.linux-amd64.tar.gz
 > tar -zxvf go1.17.5.linux-amd64.tar.gz
 > mkdir -p ~/sdk/
