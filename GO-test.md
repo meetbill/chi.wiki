@@ -16,6 +16,7 @@
     * [5.3 gomock 限制](#53-gomock-限制)
         * [5.3.1 依赖注入例子](#531-依赖注入例子)
 * [6 sql mock](#6-sql-mock)
+* [7 gomonkey](#7-gomonkey)
 
 <!-- vim-markdown-toc -->
 # 1 一个简单例子
@@ -77,11 +78,11 @@ go test -v  -run  测试函数名字
 # 3 禁用缓存
 有以下三种方式， 在测试中禁用缓存：
 
-执行 go test添加 --count=1 参数（推荐，效率高），以上面 例子：
+执行 go test 添加 --count=1 参数（推荐，效率高），以上面 例子：
 ```
 CGO_ENABLED=1 go test -v --count=1 --mod=vendor ./pkg/...
 ```
-2. Go 官方提供 clean工具，来删除对象文件和缓存文件， 不过这种方式相对麻烦：
+2. Go 官方提供 clean 工具，来删除对象文件和缓存文件， 不过这种方式相对麻烦：
 ```
 go clean -testcache // Delete all cached test results
 ```
@@ -147,7 +148,7 @@ func TestMockX1ResourceServiceCreateInstance(t *testing.T) {
 	req := &x1_resource.CreateInstanceReq{}
 	resp, err := mock.CreateInstance(ctx, req)
 
-        // 验证结果  
+        // 验证结果
 	if err != nil {
 		t.Fatalf("CreateInstance() error: %v", err)
 	}
@@ -295,3 +296,9 @@ func GetFromDB(key string) int {
 https://github.com/DATA-DOG/go-sqlmock
 
 https://segmentfault.com/a/1190000022260972?sort=votes
+# 7 gomonkey
+与 gomock 相比，gomonkey 主要有以下特点：
+
+gomonkey 支持任何场景的打桩，而 gomock 仅支持对 interface 的打桩
+gomonkey 的使用不需要通过工具来生成桩代码
+gomonkey 是通过在运行时改写可执行程序来改变调用目标的，而 gomock 则是先生成桩代码，然后直接去调用桩代码来实现 mock，也就是在编译期间
