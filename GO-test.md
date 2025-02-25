@@ -17,6 +17,7 @@
         * [5.3.1 依赖注入例子](#531-依赖注入例子)
 * [6 sql mock](#6-sql-mock)
 * [7 gomonkey](#7-gomonkey)
+    * [7.1 例子](#71-例子)
 
 <!-- vim-markdown-toc -->
 # 1 一个简单例子
@@ -302,3 +303,98 @@ https://segmentfault.com/a/1190000022260972?sort=votes
 gomonkey 支持任何场景的打桩，而 gomock 仅支持对 interface 的打桩
 gomonkey 的使用不需要通过工具来生成桩代码
 gomonkey 是通过在运行时改写可执行程序来改变调用目标的，而 gomock 则是先生成桩代码，然后直接去调用桩代码来实现 mock，也就是在编译期间
+
+## 7.1 例子
+```
+package lcc_zone
+
+import (
+	"context"
+	"fmt"
+	"strings"
+    ...
+)
+
+func IsHaveLccAzone(ctx context.Context, userID string, azDeployInfo string) (bool, error) {
+	if azDeployInfo == "" {
+		logger.SdkLogger.Warning(ctx, "azDeployInfo empty")
+		return false, cerrs.Errorf("azDeployInfo empty")
+	}
+    ...
+
+	// 2 获取 zone map
+	zoneMapper, err := zone.ZoneOp().GetZoneMap(ctx, userID)
+	if err != nil {
+		logger.SdkLogger.Warning(ctx, "get zone map failed", logit.Error("error", err))
+		return false, err
+	}
+
+    ...
+	return false, nil
+
+```
+
+> 单测程序
+```
+package lcc_zone
+
+import (
+	"context"
+	"testing"
+
+	"github.com/agiledragon/gomonkey/v2"
+	"github.com/stretchr/testify/assert"
+
+    "your/package/path/zone"
+)
+
+// MockZoneOp 是一个模拟的 ZoneOp 结构体
+type MockZoneOp struct{}
+
+// GetZoneMap 模拟 GetZoneMap 方法
+func (m *MockZoneOp) GetZoneMap(ctx context.Context, userID string) (zone.ZoneMapperFunc, error) {
+	// 返回一个模拟的映射函数
+	return func(zone string, isLogic bool) (string, bool) {
+		if isLogic {
+			if zone == "zoneA" {
+				return "AZONE-xx", true
+			}
+			if zone == "zoneB" {
+				return "AZONE-cdhmlcc001", true
+			}
+		}
+		return "", false
+	}, nil
+}
+
+func TestIsHaveLccAzone(t *testing.T) {
+	// 准备测试数据
+	ctx := context.Background()
+	userID := "test-user"
+	azDeployInfo := "zoneA,info1,info2,info3;zoneB,info4,info5,info6"
+
+	// 应用 MockZoneOp
+	patches := gomonkey.ApplyFunc(zone.ZoneOp, func() zone.ZoneOpIface {
+		return &MockZoneOp{}
+	})
+	defer patches.Reset()
+
+	// 调用被测试函数
+	haveLcc, err := IsHaveLccAzone(ctx, userID, azDeployInfo)
+
+	// 验证结果
+	assert.NoError(t, err)
+	assert.True(t, haveLcc)
+
+	// 测试另一个场景：没有 LCC 区域
+	azDeployInfoNoLcc := "zoneA,info4,info5,info6"
+	haveLccNoLcc, err := IsHaveLccAzone(ctx, userID, azDeployInfoNoLcc)
+	assert.NoError(t, err)
+	assert.False(t, haveLccNoLcc)
+
+	// 测试空 azDeployInfo
+	emptyAzDeployInfo, err := IsHaveLccAzone(ctx, userID, "")
+	assert.Error(t, err)
+	assert.False(t, emptyAzDeployInfo)
+}
+```
