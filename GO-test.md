@@ -1,3 +1,23 @@
+
+<!-- vim-markdown-toc GFM -->
+
+* [一个简单例子](#一个简单例子)
+    * [1 文件](#1-文件)
+    * [2 使用](#2-使用)
+    * [2.1 执行指定测试函数](#21-执行指定测试函数)
+* [3 禁用缓存](#3-禁用缓存)
+* [4 单元测试工具](#4-单元测试工具)
+* [5 gomock](#5-gomock)
+    * [5.1 安装](#51-安装)
+    * [5.2 目录](#52-目录)
+        * [5.2.1 生成 mock.go](#521-生成-mockgo)
+        * [5.2.2 SDK mock test](#522-sdk-mock-test)
+        * [5.2.3 测试代码](#523-测试代码)
+    * [5.3 gomock 限制](#53-gomock-限制)
+        * [5.3.1 依赖注入例子](#531-依赖注入例子)
+* [6 sql mock](#6-sql-mock)
+
+<!-- vim-markdown-toc -->
 # 一个简单例子
 ## 1 文件
 ```
@@ -100,7 +120,67 @@ $ go install github.com/golang/mock/mockgen
 ```
 mockgen -source=interface.go -destination=./x1_instance_mock.go
 ```
-### 5.2.2 测试代码
+
+### 5.2.2 SDK mock test
+> utils/unittest/sdkmock/x1_instance_mock_test.go
+```
+package sdkmock
+
+import (
+	"context"
+	"testing"
+
+	"github.com/golang/mock/gomock"
+	"sdk/x1_resource"
+)
+
+func TestMockX1ResourceServiceCreateInstance(t *testing.T) {
+	ctrl := gomock.NewController(t)
+	defer ctrl.Finish()
+
+	mock := NewMockX1ResourceService(ctrl)
+        // 预期行为
+	mock.EXPECT().CreateInstance(gomock.Any(), gomock.Any()).Return(&x1_resource.CreateInstanceResponse{}, nil)
+
+        // 调用 mock 方法
+	ctx := context.Background()
+	req := &x1_resource.CreateInstanceReq{}
+	resp, err := mock.CreateInstance(ctx, req)
+
+        // 验证结果  
+	if err != nil {
+		t.Fatalf("CreateInstance() error: %v", err)
+	}
+	if resp == nil {
+		t.Fatalf("CreateInstance() resp is nil")
+	}
+}
+```
+模板
+```
+func TestMockDbrsService<FUNC>(t *testing.T) {
+	// Set up mocks.
+	ctrl := gomock.NewController(t)
+	defer ctrl.Finish()
+	mockDbrsService := NewMockDbrsService(ctrl)
+	mockDbrsService.EXPECT().<FUNC>(gomock.Any(), gomock.Any()).Return(&dbrs.<RSP>{}, nil)
+
+	// Set up calls.
+	ctx := context.Background()
+	req := &dbrs.<REQ>{}
+	resp, err := mockDbrsService.<FUNC>(ctx, req)
+
+	// Verify results.
+	if err != nil {
+		t.Fatalf("<FUNC>() error: %v", err)
+	}
+	if resp == nil {
+		t.Fatalf("<FUNC>() resp is nil")
+	}
+}
+```
+
+### 5.2.3 测试代码
 > component/x1_instance/x1_instance_test.go
 ```
 func TestCreateInstance(t *testing.T) {
@@ -169,66 +249,49 @@ func TestCreateInstance(t *testing.T) {
 
 }
 ```
+## 5.3 gomock 限制
 
-> utils/unittest/sdkmock/x1_instance_mock_test.go
+使用 gomock 的话，需要是依赖注入的方式
+
+* mock 作用的是接口，因此将依赖抽象为接口，而不是直接依赖具体的类。
+* 不直接依赖的实例，而是使用依赖注入降低耦合性。
+
 ```
-package sdkmock
+例如上面例子中
+	testComponent := &component{}
+	testComponent.x1ResourceSdk = mockX1InstanceSDK
 
-import (
-	"context"
-	"testing"
+可以通过修改实例的 x1ResourceSdk 进行变更依赖
+```
 
-	"github.com/golang/mock/gomock"
-	"sdk/x1_resource"
-)
+### 5.3.1 依赖注入例子
+```
+// db.go
+type DB interface {
+	Get(key string) (int, error)
+}
 
-func TestMockX1ResourceServiceCreateInstance(t *testing.T) {
-	ctrl := gomock.NewController(t)
-	defer ctrl.Finish()
-
-	mock := NewMockX1ResourceService(ctrl)
-        // 预期行为
-	mock.EXPECT().CreateInstance(gomock.Any(), gomock.Any()).Return(&x1_resource.CreateInstanceResponse{}, nil)
-
-        // 调用 mock 方法
-	ctx := context.Background()
-	req := &x1_resource.CreateInstanceReq{}
-	resp, err := mock.CreateInstance(ctx, req)
-
-        // 验证结果  
-	if err != nil {
-		t.Fatalf("CreateInstance() error: %v", err)
+func GetFromDB(db DB, key string) int {
+	if value, err := db.Get(key); err == nil {
+		return value
 	}
-	if resp == nil {
-		t.Fatalf("CreateInstance() resp is nil")
-	}
+
+	return -1
 }
 ```
-模板
 ```
-func TestMockDbrsService<FUNC>(t *testing.T) {
-	// Set up mocks.
-	ctrl := gomock.NewController(t)
-	defer ctrl.Finish()
-	mockDbrsService := NewMockDbrsService(ctrl)
-	mockDbrsService.EXPECT().<FUNC>(gomock.Any(), gomock.Any()).Return(&dbrs.<RSP>{}, nil)
-
-	// Set up calls.
-	ctx := context.Background()
-	req := &dbrs.<REQ>{}
-	resp, err := mockDbrsService.<FUNC>(ctx, req)
-
-	// Verify results.
-	if err != nil {
-		t.Fatalf("<FUNC>() error: %v", err)
+func GetFromDB(key string) int {
+	db := NewDB()
+	if value, err := db.Get(key); err == nil {
+		return value
 	}
-	if resp == nil {
-		t.Fatalf("<FUNC>() resp is nil")
-	}
+
+	return -1
 }
 ```
+对 DB 接口的 mock 并不能作用于 GetFromDB() 内部，这样写是没办法进行测试的。那如果将接口 db DB 通过参数传递到 GetFromDB()，那么就可以轻而易举地传入 Mock 对象了。
 
-# sql mock
+# 6 sql mock
 https://github.com/DATA-DOG/go-sqlmock
 
 https://segmentfault.com/a/1190000022260972?sort=votes
